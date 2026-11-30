@@ -57,9 +57,9 @@ export class AttendanceFiltersDto {
   attendanceDate?: Date
 
   @ApiPropertyOptional()
-  @IsUUID()
+  @IsUUID('all', { each: true }) // each: accepts a single uuid or an array of uuids
   @IsOptional()
-  userId?: string
+  userId?: string | string[]
 
   // @ApiPropertyOptional()
 

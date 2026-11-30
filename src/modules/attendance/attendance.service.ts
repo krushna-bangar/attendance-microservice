@@ -62,7 +62,7 @@ export class AttendanceService {
               // For attendanceDate, consider NULL values as well
               whereClause[key] = In([value, null]);
             } else {
-              whereClause[key] = value;
+              whereClause[key] = Array.isArray(value) ? In(value) : value;
             }
           } else if (filters.fromDate && filters.toDate) {
             // Convert fromDate and toDate strings to Date objects
